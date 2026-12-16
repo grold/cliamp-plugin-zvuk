@@ -5,7 +5,7 @@ Standalone WebAssembly provider plugin for [Zvuk](https://zvuk.com) (Сбер З
 You install plugins at your own risk. Review the source and permissions before you approve a plugin.
 
 ```sh
-cliamp plugins install grold/provider-zvuk
+cliamp plugins install grold/cliamp-plugin-zvuk
 cliamp setup zvuk
 cliamp --provider zvuk
 ```
