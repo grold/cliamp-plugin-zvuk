@@ -1,0 +1,51 @@
+{
+  "abi": 1,
+  "id": "zvuk",
+  "name": "Zvuk",
+  "version": "1.0.0",
+  "description": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Zvuk.",
+  "permissions": [
+    "provider",
+    "http",
+    "credentials",
+    "control"
+  ],
+  "commands": [
+    "check"
+  ],
+  "provider": {
+    "features": [
+      "search",
+      "refresh",
+      "resolve",
+      "artists",
+      "albums",
+      "lyrics",
+      "favorite",
+      "report"
+    ],
+    "album_sort": [
+      {
+        "id": "name",
+        "name": "By Name"
+      },
+      {
+        "id": "newest",
+        "name": "Newest"
+      }
+    ],
+    "legacy_prefix": "zvuk:track:"
+  },
+  "fields": [
+    {
+      "key": "token",
+      "label": "Session token",
+      "secret": true
+    },
+    {
+      "key": "quality",
+      "label": "Audio quality",
+      "secret": false
+    }
+  ]
+}

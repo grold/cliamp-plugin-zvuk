@@ -1,0 +1,22 @@
+{
+  "intro": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Zvuk.",
+  "needs": [
+    "A Zvuk session token (X-Auth-Token)"
+  ],
+  "next": "Open Zvuk and select a playlist, artist, or album.",
+  "fields": {
+    "token": {
+      "help": "Log in at zvuk.com, open https://zvuk.com/api/tiny/profile, and copy the token value.",
+      "required": true
+    },
+    "quality": {
+      "help": "Preferred stream quality with automatic fallback (flac -> high -> mid).",
+      "default": "flac",
+      "choices": [
+        "flac",
+        "high",
+        "mid"
+      ]
+    }
+  }
+}
