@@ -26,7 +26,7 @@ var (
 )
 
 const (
-	// TrackURIPrefix is the URI scheme for Zvuk tracks.
+	// TrackURIPrefix is the URI scheme for Sber Zvuk tracks.
 	TrackURIPrefix    = "zvuk:track:"
 	pluginTrackPrefix = "plugin://zvuk/"
 
@@ -38,7 +38,7 @@ const (
 	defaultQuality     = "flac"
 )
 
-// Config holds settings for the Zvuk provider.
+// Config holds settings for the Sber Zvuk provider.
 type Config struct {
 	Enabled bool
 	Token   string
@@ -64,7 +64,7 @@ type urlEntry struct {
 	at  time.Time
 }
 
-// Provider implements cliamp provider interfaces for Zvuk.
+// Provider implements cliamp provider interfaces for Sber Zvuk.
 type Provider struct {
 	api     *client
 	quality string
@@ -78,7 +78,7 @@ type Provider struct {
 	urlCache      map[string]urlEntry
 }
 
-// New creates a Zvuk provider. Authentication is verified lazily on first use.
+// New creates a Sber Zvuk provider. Authentication is verified lazily on first use.
 func New(token string, quality ...string) *Provider {
 	q := defaultQuality
 	if len(quality) > 0 && strings.TrimSpace(quality[0]) != "" {
@@ -91,7 +91,7 @@ func New(token string, quality ...string) *Provider {
 	}
 }
 
-// NewFromConfig returns a provider, or nil when Zvuk is not configured.
+// NewFromConfig returns a provider, or nil when Sber Zvuk is not configured.
 func NewFromConfig(cfg Config) *Provider {
 	if !cfg.IsSet() {
 		return nil
@@ -99,7 +99,7 @@ func NewFromConfig(cfg Config) *Provider {
 	return New(cfg.Token, cfg.Quality)
 }
 
-// Validate checks that token authenticates against the Zvuk API.
+// Validate checks that token authenticates against the Sber Zvuk API.
 func Validate(ctx context.Context, token string) error {
 	return validateWithBases(ctx, token, defaultGraphQLURL, defaultTinyBase)
 }
@@ -116,7 +116,7 @@ func validateWithBases(ctx context.Context, token, graphqlURL, tinyBase string) 
 	return err
 }
 
-func (p *Provider) Name() string { return "Zvuk" }
+func (p *Provider) Name() string { return "Sber Zvuk" }
 
 // Refresh clears cached account, playlist, catalog, wave, and stream URL state.
 func (p *Provider) Refresh() {
@@ -325,7 +325,7 @@ func (p *Provider) loadWave(ctx context.Context) ([]playlist.Track, error) {
 	return out, nil
 }
 
-// SearchTracks searches the Zvuk catalog for tracks and expandable albums.
+// SearchTracks searches the Sber Zvuk catalog for tracks and expandable albums.
 func (p *Provider) SearchTracks(ctx context.Context, query string, limit int) ([]playlist.Track, error) {
 	q := strings.TrimSpace(query)
 	if q == "" {
@@ -668,7 +668,7 @@ func (p *Provider) CanReportPlayback(track playlist.Track) bool {
 }
 
 // ReportNowPlaying triggers endless Сила Звука wave extension when the queue
-// runs out after the playing track. Zvuk exposes no playback telemetry API.
+// runs out after the playing track. Sber Zvuk exposes no playback telemetry API.
 func (p *Provider) ReportNowPlaying(track playlist.Track, _ time.Duration, _ bool) error {
 	p.extendWave(track)
 	return nil
@@ -855,7 +855,7 @@ func (p *Provider) CanFavoriteTrack(track playlist.Track) bool {
 	return zvukTrackID(track) != ""
 }
 
-// SetTrackFavorite likes or unlikes a track in the user's Zvuk collection.
+// SetTrackFavorite likes or unlikes a track in the user's Sber Zvuk collection.
 func (p *Provider) SetTrackFavorite(ctx context.Context, track playlist.Track, favorite bool) error {
 	id := zvukTrackID(track)
 	if id == "" {

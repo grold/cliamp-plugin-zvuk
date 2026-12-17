@@ -1,9 +1,9 @@
 {
-  "intro": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Zvuk.",
+  "intro": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Sber Zvuk.",
   "needs": [
-    "A Zvuk session token (X-Auth-Token)"
+    "A Sber Zvuk session token (X-Auth-Token)"
   ],
-  "next": "Open Zvuk and select a playlist, artist, or album.",
+  "next": "Open Sber Zvuk and select a playlist, artist, or album.",
   "fields": {
     "token": {
       "help": "Log in at zvuk.com, open https://zvuk.com/api/tiny/profile, and copy the token value.",

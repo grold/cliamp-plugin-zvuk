@@ -22,7 +22,7 @@ func TestPluginManifestAndSetup(t *testing.T) {
 	if err := json.Unmarshal(data, &m); err != nil {
 		t.Fatal(err)
 	}
-	if m.ABI != 1 || m.ID != "zvuk" || m.Name != "Zvuk" || m.Provider == nil {
+	if m.ABI != 1 || m.ID != "zvuk" || m.Name != "Sber Zvuk" || m.Provider == nil {
 		t.Fatalf("unexpected manifest: %+v", m)
 	}
 
