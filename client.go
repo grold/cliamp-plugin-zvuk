@@ -1,4 +1,4 @@
-// Package main implements a playlist.Provider for Zvuk (zvuk.com).
+// Package main implements a playlist.Provider for Sber Zvuk (zvuk.com).
 package main
 
 import (

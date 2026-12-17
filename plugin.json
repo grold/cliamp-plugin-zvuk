@@ -1,9 +1,9 @@
 {
   "abi": 1,
   "id": "zvuk",
-  "name": "Zvuk",
+  "name": "Sber Zvuk",
   "version": "1.0.0",
-  "description": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Zvuk.",
+  "description": "Play your playlists, liked tracks, For You mixes and Сила Звука wave on Sber Zvuk.",
   "permissions": [
     "provider",
     "http",
